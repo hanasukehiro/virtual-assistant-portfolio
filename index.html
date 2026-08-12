@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Concept portfolio for Mara Reyes, a fictional virtual assistant specializing in organized admin support, inbox management, task coordination, and SOPs." />
+  <title>Mara Reyes | Virtual Assistant</title>
+  <style>
+    :root {
+      --surface: #f4f1ea;
+      --surface-strong: #ebe6dc;
+      --paper: #fffdf8;
+      --ink: #1f241f;
+      --muted: #6b7069;
+      --rule: #cfc9bd;
+      --accent: #305844;
+      --accent-strong: #214334;
+      --accent-soft: #dfe9e2;
+      --warning: #7a5a18;
+      --warning-soft: #f3ead1;
+      --danger: #7a3d34;
+      --danger-soft: #f1ded9;
+      --success: #315c43;
+      --success-soft: #dce9df;
+      --focus: #7f5af0;
+      --shadow: 0 20px 60px rgba(49, 43, 33, 0.10);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --max: 1180px;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--surface);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 86% 10%, rgba(48, 88, 68, .08), transparent 24rem),
+        var(--surface);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img, svg { max-width: 100%; }
+
+    a { color: inherit; }
+
+    button, input, textarea, select { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 10;
+      background: var(--ink);
+      color: white;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .shell {
+      width: min(calc(100% - 2rem), var(--max));
+      margin-inline: auto;
+    }
+
+    .eyebrow,
+    .stamp,
+    .meta,
+    .nav-kicker {
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .74rem;
+    }
+
+    .site-header {
+      padding: 1rem 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1rem;
+    }
+
+    .brand {
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: .72rem;
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .08em;
+      margin-top: .1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: .55rem .8rem;
+      border-radius: 999px;
+      font-size: .92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(255,255,255,.5);
+    }
+
+    .button,
+    button.button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 44px;
+      padding: .8rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .button:hover { background: var(--accent-strong); }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+
+    .button.secondary:hover {
+      background: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .hero {
+      padding: clamp(4rem, 8vw, 8rem) 0 clamp(4rem, 8vw, 7rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .65fr);
+      gap: clamp(2rem, 7vw, 6rem);
+      align-items: end;
+    }
+
+    .hero h1 {
+      margin: .6rem 0 1.2rem;
+      max-width: 9ch;
+      font-family: var(--serif);
+      font-size: clamp(3.8rem, 10vw, 8.6rem);
+      font-weight: 500;
+      line-height: .84;
+      letter-spacing: -.065em;
+    }
+
+    .hero-copy {
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-top: 1.7rem;
+    }
+
+    .hero-note {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-note .stamp {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: .35rem .55rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-note h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.8rem;
+      margin: 0 0 .7rem;
+      line-height: 1.1;
+    }
+
+    .hero-note p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-note dl {
+      margin: 1.4rem 0 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .55rem 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-size: .9rem;
+    }
+
+    .hero-note dt { color: var(--muted); }
+    .hero-note dd { margin: 0; font-weight: 700; }
+
+    section {
+      scroll-margin-top: 2rem;
+    }
+
+    .section-rule {
+      border-top: 1px solid var(--rule);
+      padding: clamp(4rem, 8vw, 7rem) 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(180px, .35fr) minmax(0, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+      align-items: start;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5.3rem);
+      line-height: .95;
+      letter-spacing: -.045em;
+      font-weight: 500;
+      max-width: 12ch;
+    }
+
+    .section-head p {
+      margin: .2rem 0 0;
+      color: var(--muted);
+      max-width: 46rem;
+      font-size: 1.05rem;
+    }
+
+    .capabilities {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 8vw, 7rem);
+    }
+
+    .cap-intro {
+      align-self: start;
+      position: sticky;
+      top: 1rem;
+    }
+
+    .cap-intro h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: .95;
+      margin: .5rem 0 1rem;
+    }
+
+    .cap-intro p {
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    .cap-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .cap-row {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cap-row .num {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: .8rem;
+      padding-top: .25rem;
+    }
+
+    .cap-row h3 {
+      margin: 0 0 .25rem;
+      font-size: 1.1rem;
+    }
+
+    .cap-row p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .demo-alert {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--warning-soft);
+      border: 1px solid rgba(122, 90, 24, .35);
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .demo-alert strong {
+      display: block;
+      margin-bottom: .1rem;
+    }
+
+    .demo-alert p {
+      margin: 0;
+      color: #59471e;
+    }
+
+    .demo-badge {
+      flex: none;
+      padding: .35rem .55rem;
+      border-radius: 999px;
+      background: var(--warning);
+      color: white;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .workbench {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .workbench-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .workbench-title {
+      font-family: var(--mono);
+      font-size: .8rem;
+      letter-spacing: .08em;
+      color: #cfd7d1;
+    }
+
+    .signal {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: #cfd7d1;
+      font-size: .8rem;
+    }
+
+    .signal::before {
+      content: "";
+      width: .55rem;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      background: #8bc59f;
+      box-shadow: 0 0 0 4px rgba(139,197,159,.08);
+    }
+
+    .demo-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .demo-tab {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid rgba(255,255,255,.12);
+      background: transparent;
+      color: #cfd7d1;
+      padding: 1rem;
+      cursor: pointer;
+      text-align: left;
+      min-height: 66px;
+    }
+
+    .demo-tab:last-child { border-right: 0; }
+
+    .demo-tab[aria-selected="true"] {
+      color: white;
+      background: rgba(255,255,255,.08);
+      box-shadow: inset 0 -3px 0 #9fc0aa;
+    }
+
+    .demo-tab span {
+      display: block;
+      font-family: var(--mono);
+      color: #91a097;
+      font-size: .72rem;
+      margin-bottom: .15rem;
+    }
+
+    .demo-panel {
+      display: none;
+      background: #f8f6f0;
+      color: var(--ink);
+      min-height: 580px;
+    }
+
+    .demo-panel.active { display: block; }
+
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: 180px minmax(240px, .72fr) minmax(300px, 1.2fr);
+      min-height: 580px;
+    }
+
+    .folders,
+    .message-list {
+      border-right: 1px solid var(--rule);
+    }
+
+    .folders {
+      padding: 1rem;
+      background: #efece4;
+    }
+
+    .folders h3,
+    .message-list h3 {
+      font-size: .85rem;
+      margin: 0 0 1rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .folder {
+      display: flex;
+      justify-content: space-between;
+      gap: .7rem;
+      padding: .55rem .6rem;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .folder.active {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .message-list {
+      background: #f4f1ea;
+      padding: 1rem;
+    }
+
+    .mail-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: .85rem .15rem;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .mail-item[aria-pressed="true"] {
+      background: var(--paper);
+      margin-inline: -.45rem;
+      padding-inline: .6rem;
+      width: calc(100% + .9rem);
+      border-radius: 10px;
+      border-bottom-color: transparent;
+    }
+
+    .mail-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: .8rem;
+      margin-bottom: .25rem;
+    }
+
+    .mail-top time { color: var(--muted); }
+    .mail-subject { font-weight: 800; font-size: .92rem; }
+    .mail-preview { color: var(--muted); font-size: .84rem; margin-top: .2rem; }
+
+    .mail-detail {
+      padding: clamp(1.3rem, 4vw, 2.2rem);
+      background: var(--paper);
+    }
+
+    .mail-detail .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: .28rem .55rem;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .04em;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .pill.urgent {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .pill.waiting {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .mail-detail h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.05;
+      margin: 0 0 .6rem;
+    }
+
+    .sender-line {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: .9rem;
+    }
+
+    .mail-body {
+      max-width: 54ch;
+    }
+
+    .response-note {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .response-note strong {
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .task-wrap {
+      padding: 1.2rem;
+    }
+
+    .task-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1rem;
+    }
+
+    .task-head h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    .task-head p {
+      color: var(--muted);
+      margin: .25rem 0 0;
+    }
+
+    .filter-set {
+      display: flex;
+      gap: .45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-button {
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: .5rem .75rem;
+      min-height: 38px;
+      cursor: pointer;
+    }
+
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: white;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .board-col {
+      background: #ece8df;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: .75rem;
+      min-width: 0;
+    }
+
+    .board-col h4 {
+      display: flex;
+      justify-content: space-between;
+      gap: .6rem;
+      margin: 0 0 .7rem;
+      font-size: .82rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .task-card {
+      background: var(--paper);
+      border: 1px solid #d8d3c8;
+      border-radius: 12px;
+      padding: .8rem;
+      margin-bottom: .65rem;
+      box-shadow: 0 4px 12px rgba(40, 35, 28, .04);
+    }
+
+    .task-card:last-child { margin-bottom: 0; }
+
+    .task-card.hidden { display: none; }
+
+    .task-card h5 {
+      font-size: .92rem;
+      margin: 0 0 .55rem;
+      line-height: 1.35;
+    }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      color: var(--muted);
+      font-size: .72rem;
+      font-family: var(--mono);
+    }
+
+    .priority {
+      display: inline-flex;
+      padding: .2rem .4rem;
+      border-radius: 999px;
+      font-size: .66rem;
+      font-family: var(--mono);
+      margin-bottom: .55rem;
+    }
+
+    .priority.high { background: var(--danger-soft); color: var(--danger); }
+    .priority.medium { background: var(--warning-soft); color: var(--warning); }
+    .priority.low { background: var(--success-soft); color: var(--success); }
+
+    .sop-layout {
+      display: grid;
+      grid-template-columns: minmax(180px, .34fr) minmax(0, 1fr);
+      min-height: 580px;
+    }
+
+    .sop-index {
+      background: #ece8df;
+      border-right: 1px solid var(--rule);
+      padding: 1.2rem;
+    }
+
+    .sop-index .stamp {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .sop-index ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .sop-index li { margin-bottom: .5rem; }
+
+    .sop-doc {
+      padding: clamp(1.3rem, 5vw, 3.5rem);
+      background: var(--paper);
+    }
+
+    .sop-doc header {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sop-doc h3 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      line-height: .98;
+      font-weight: 500;
+      letter-spacing: -.035em;
+      margin: .4rem 0 .7rem;
+      max-width: 13ch;
+    }
+
+    .sop-doc p,
+    .sop-doc li {
+      max-width: 68ch;
+    }
+
+    .sop-doc h4 {
+      margin-top: 2rem;
+      margin-bottom: .45rem;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: .8rem 0 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 1.8rem;
+      margin: .6rem 0;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .3rem;
+      width: .9rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      background: var(--accent-soft);
+    }
+
+    .tools-strip {
+      display: flex;
+      gap: .55rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-chip {
+      border: 1px solid var(--rule);
+      background: rgba(255,255,255,.4);
+      border-radius: 999px;
+      padding: .65rem .85rem;
+      color: var(--muted);
+    }
+
+    .tool-chip strong { color: var(--ink); }
+
+    .customize {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+      gap: clamp(2rem, 8vw, 7rem);
+      align-items: center;
+    }
+
+    .customize h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.7rem, 6vw, 5.6rem);
+      letter-spacing: -.05em;
+      line-height: .92;
+      margin: .4rem 0 1rem;
+      max-width: 11ch;
+    }
+
+    .customize p {
+      color: var(--muted);
+      max-width: 44rem;
+    }
+
+    .customize-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .customize-card h3 {
+      margin: 0 0 .7rem;
+      font-size: 1rem;
+    }
+
+    .customize-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .customize-card li + li { margin-top: .35rem; }
+
+    .site-footer {
+      padding: 2rem 0 3rem;
+    }
+
+    .footer-row {
+      border-top: 1px solid var(--rule);
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .footer-row strong { color: var(--ink); }
+
+    .noscript {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: .8rem 1rem;
+      border-radius: 10px;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .capabilities,
+      .customize {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-note {
+        transform: none;
+        max-width: 38rem;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .cap-intro {
+        position: static;
+      }
+
+      .inbox-layout {
+        grid-template-columns: 150px 1fr;
+      }
+
+      .mail-detail {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--rule);
+      }
+
+      .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .shell {
+        width: min(calc(100% - 1.25rem), var(--max));
+      }
+
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links a:not(.button) {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.4rem, 20vw, 5.6rem);
+      }
+
+      .demo-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-tab {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+        min-height: 56px;
+      }
+
+      .demo-tab:last-child { border-bottom: 0; }
+
+      .inbox-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .folders {
+        display: none;
+      }
+
+      .message-list {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .mail-detail {
+        grid-column: auto;
+      }
+
+      .task-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .board {
+        grid-template-columns: 1fr;
+      }
+
+      .sop-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sop-index {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .section-rule {
+        padding: 4rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top">
+        Mara Reyes
+        <span>Virtual Assistant</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Capabilities</a>
+        <a href="#samples">Sample Work</a>
+        <a href="#approach">Approach</a>
+        <a class="button" href="mailto:hello@marareyesva.example">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" id="top">
+      <div>
+        <div class="eyebrow">Inbox · Admin · Coordination · Documentation</div>
+        <h1>Mara Reyes</h1>
+        <p class="hero-copy">
+          Virtual assistant support for founders and small teams who need a calmer inbox,
+          clearer priorities, and dependable systems behind the scenes.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#samples">View sample work <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#approach">How I work</a>
+        </div>
+      </div>
+
+      <aside class="hero-note" aria-label="Portfolio demo note">
+        <div class="stamp">Concept portfolio</div>
+        <h2>Quietly keeping the details moving.</h2>
+        <p>
+          Inbox triage, task follow-through, meeting prep, documentation, and the small operational details
+          that keep a business day from becoming noisy.
+        </p>
+        <dl>
+          <dt>Working style</dt><dd>Structured</dd>
+          <dt>Communication</dt><dd>Clear + concise</dd>
+          <dt>Documentation</dt><dd>Process-first</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section-rule" id="services">
+      <div class="shell capabilities">
+        <div class="cap-intro">
+          <div class="eyebrow">Core support</div>
+          <h2>Calm systems for busy days.</h2>
+          <p>
+            I focus on the work that reduces friction: sorting what matters, documenting repeatable steps,
+            keeping follow-ups visible, and making sure nothing important disappears into the background.
+          </p>
+        </div>
+
+        <div class="cap-list">
+          <article class="cap-row">
+            <div class="num">01</div>
+            <div>
+              <h3>Inbox management</h3>
+              <p>Triage, labels, drafting support, follow-up tracking, and scheduling coordination.</p>
+            </div>
+          </article>
+          <article class="cap-row">
+            <div class="num">02</div>
+            <div>
+              <h3>Task coordination</h3>
+              <p>Clear priorities, due dates, status updates, recurring tasks, and handoff notes.</p>
+            </div>
+          </article>
+          <article class="cap-row">
+            <div class="num">03</div>
+            <div>
+              <h3>SOP documentation</h3>
+              <p>Simple procedures that make recurring work easier to follow, review, and delegate.</p>
+            </div>
+          </article>
+          <article class="cap-row">
+            <div class="num">04</div>
+            <div>
+              <h3>Administrative support</h3>
+              <p>Meeting preparation, file organization, light research, records, and routine follow-through.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-rule" id="samples">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">OPS / 001–003</div>
+          <div>
+            <h2>Inside my workspace.</h2>
+            <p>
+              A closer look at how I organize everyday admin work: triaging messages, keeping tasks visible,
+              and turning recurring work into a repeatable process.
+            </p>
+          </div>
+        </div>
+
+        <div class="demo-alert" role="note">
+          <span class="demo-badge">Fictional demo</span>
+          <div>
+            <strong>Portfolio concept notice: the workspace below uses fictional sample data.</strong>
+            <p>No real client accounts, messages, results, testimonials, or confidential information are shown.</p>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench-bar">
+            <span class="workbench-title">MARA_REYES / WORKSPACE_SAMPLE</span>
+            <span class="signal">fictional sample data</span>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Portfolio samples">
+            <button class="demo-tab" type="button" role="tab" id="tab-inbox" aria-selected="true" aria-controls="panel-inbox">
+              <span>OPS-001</span>
+              Inbox management
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks" tabindex="-1">
+              <span>OPS-002</span>
+              Task tracker
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-sop" aria-selected="false" aria-controls="panel-sop" tabindex="-1">
+              <span>OPS-003</span>
+              SOP library
+            </button>
+          </div>
+
+          <div class="demo-panel active" id="panel-inbox" role="tabpanel" aria-labelledby="tab-inbox">
+            <div class="inbox-layout">
+              <aside class="folders" aria-label="Demo inbox folders">
+                <h3>Folders</h3>
+                <div class="folder active"><span>Inbox</span><span>12</span></div>
+                <div class="folder"><span>Needs reply</span><span>4</span></div>
+                <div class="folder"><span>Waiting</span><span>3</span></div>
+                <div class="folder"><span>Resolved</span><span>19</span></div>
+              </aside>
+
+              <section class="message-list" aria-label="Demo messages">
+                <h3>Inbox · sample workspace</h3>
+
+                <button class="mail-item" type="button" aria-pressed="true"
+                  data-sender="Avery Chen · Sample customer"
+                  data-subject="Can I move our call to Thursday?"
+                  data-body="Hi! Something came up during our original time. Would Thursday afternoon work instead? I’m flexible after 2:00 PM."
+                  data-status="Needs reply"
+                  data-priority="Normal"
+                  data-note="Suggested VA action: check calendar availability, propose two open times, update the meeting once confirmed.">
+                  <div class="mail-top"><strong>Avery Chen</strong><time>9:14 AM</time></div>
+                  <div class="mail-subject">Can I move our call to Thursday?</div>
+                  <div class="mail-preview">Something came up during our original time…</div>
+                </button>
+
+                <button class="mail-item" type="button" aria-pressed="false"
+                  data-sender="Billing Desk · Sample vendor"
+                  data-subject="Invoice clarification requested"
+                  data-body="Hello, we noticed that the reference number is missing from the latest invoice. Could you confirm which purchase order should be attached?"
+                  data-status="Needs reply"
+                  data-priority="Urgent"
+                  data-note="Suggested VA action: verify the internal purchase order before replying; do not guess financial details.">
+                  <div class="mail-top"><strong>Billing Desk</strong><time>8:42 AM</time></div>
+                  <div class="mail-subject">Invoice clarification requested</div>
+                  <div class="mail-preview">The reference number is missing from the latest invoice…</div>
+                </button>
+
+                <button class="mail-item" type="button" aria-pressed="false"
+                  data-sender="Jordan Lee · Sample collaborator"
+                  data-subject="Draft agenda for next week"
+                  data-body="I added my items to the shared agenda. Could you combine the duplicate topics and leave the final section open for questions?"
+                  data-status="Waiting"
+                  data-priority="Normal"
+                  data-note="Suggested VA action: consolidate duplicate agenda items, keep original meaning, then send the revised version for review.">
+                  <div class="mail-top"><strong>Jordan Lee</strong><time>Yesterday</time></div>
+                  <div class="mail-subject">Draft agenda for next week</div>
+                  <div class="mail-preview">I added my items to the shared agenda…</div>
+                </button>
+              </section>
+
+              <article class="mail-detail" aria-live="polite">
+                <div class="status-line">
+                  <span class="pill" id="mail-status">Needs reply</span>
+                  <span class="pill" id="mail-priority">Normal</span>
+                  <span class="pill">SAMPLE DATA</span>
+                </div>
+                <h3 id="mail-subject">Can I move our call to Thursday?</h3>
+                <div class="sender-line" id="mail-sender">Avery Chen · Sample customer</div>
+                <p class="mail-body" id="mail-body">
+                  Hi! Something came up during our original time. Would Thursday afternoon work instead?
+                  I’m flexible after 2:00 PM.
+                </p>
+                <div class="response-note">
+                  <strong>VA handling note</strong>
+                  <span id="mail-note">Suggested VA action: check calendar availability, propose two open times, update the meeting once confirmed.</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+            <div class="task-wrap">
+              <div class="task-head">
+                <div>
+                  <h3>Weekly operations board</h3>
+                  <p>Sample task board showing weekly admin priorities and follow-through.</p>
+                </div>
+                <div class="filter-set" aria-label="Filter demo tasks by priority">
+                  <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+                  <button class="filter-button" type="button" data-filter="high" aria-pressed="false">High</button>
+                  <button class="filter-button" type="button" data-filter="medium" aria-pressed="false">Medium</button>
+                  <button class="filter-button" type="button" data-filter="low" aria-pressed="false">Low</button>
+                </div>
+              </div>
+
+              <div class="board">
+                <section class="board-col" aria-label="To do tasks">
+                  <h4><span>To do</span><span>02</span></h4>
+                  <article class="task-card" data-priority="high">
+                    <span class="priority high">High</span>
+                    <h5>Confirm next week’s client-call availability</h5>
+                    <div class="task-meta"><span>Due Tue</span><span>Calendar</span></div>
+                  </article>
+                  <article class="task-card" data-priority="low">
+                    <span class="priority low">Low</span>
+                    <h5>Archive completed meeting notes</h5>
+                    <div class="task-meta"><span>Due Fri</span><span>Files</span></div>
+                  </article>
+                </section>
+
+                <section class="board-col" aria-label="In progress tasks">
+                  <h4><span>In progress</span><span>02</span></h4>
+                  <article class="task-card" data-priority="medium">
+                    <span class="priority medium">Medium</span>
+                    <h5>Clean and merge duplicate contact records</h5>
+                    <div class="task-meta"><span>Due Wed</span><span>Admin</span></div>
+                  </article>
+                  <article class="task-card" data-priority="high">
+                    <span class="priority high">High</span>
+                    <h5>Prepare Friday meeting agenda</h5>
+                    <div class="task-meta"><span>Due Thu</span><span>Meetings</span></div>
+                  </article>
+                </section>
+
+                <section class="board-col" aria-label="Waiting tasks">
+                  <h4><span>Waiting</span><span>02</span></h4>
+                  <article class="task-card" data-priority="medium">
+                    <span class="priority medium">Medium</span>
+                    <h5>Vendor invoice reference confirmation</h5>
+                    <div class="task-meta"><span>Follow up Thu</span><span>Billing</span></div>
+                  </article>
+                  <article class="task-card" data-priority="low">
+                    <span class="priority low">Low</span>
+                    <h5>Approve updated folder naming convention</h5>
+                    <div class="task-meta"><span>Pending</span><span>Files</span></div>
+                  </article>
+                </section>
+
+                <section class="board-col" aria-label="Complete tasks">
+                  <h4><span>Complete</span><span>02</span></h4>
+                  <article class="task-card" data-priority="medium">
+                    <span class="priority medium">Medium</span>
+                    <h5>Send Monday priority summary</h5>
+                    <div class="task-meta"><span>Done</span><span>Comms</span></div>
+                  </article>
+                  <article class="task-card" data-priority="low">
+                    <span class="priority low">Low</span>
+                    <h5>Update recurring-task checklist</h5>
+                    <div class="task-meta"><span>Done</span><span>Process</span></div>
+                  </article>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="panel-sop" role="tabpanel" aria-labelledby="tab-sop" hidden>
+            <div class="sop-layout">
+              <aside class="sop-index">
+                <div class="stamp">SOP / Sample</div>
+                <ol>
+                  <li>Purpose</li>
+                  <li>Trigger</li>
+                  <li>Procedure</li>
+                  <li>Quality check</li>
+                  <li>Escalation</li>
+                </ol>
+              </aside>
+
+              <article class="sop-doc">
+                <header>
+                  <div class="meta">OPS-SOP-001 · SAMPLE WORKFLOW</div>
+                  <h3>Processing new customer inquiries</h3>
+                  <p>
+                    A sample procedure for keeping new inquiries organized, acknowledged, and routed consistently.
+                  </p>
+                </header>
+
+                <h4>Purpose</h4>
+                <p>Keep incoming inquiries organized, acknowledged, and routed to the correct next step without losing context.</p>
+
+                <h4>Trigger</h4>
+                <p>A new inquiry arrives through the shared business inbox.</p>
+
+                <h4>Procedure</h4>
+                <ol>
+                  <li>Review the sender, subject, requested action, and any deadline.</li>
+                  <li>Apply the appropriate inbox label: Needs Reply, Waiting, Scheduling, Billing, or Reference.</li>
+                  <li>Check internal information before drafting a response. Do not invent missing details.</li>
+                  <li>Prepare the response or route the message to the person responsible for the decision.</li>
+                  <li>Record any follow-up task with a date and status.</li>
+                </ol>
+
+                <h4>Quality check</h4>
+                <ul class="checklist">
+                  <li>The sender’s request has been understood correctly.</li>
+                  <li>No confidential or unverified information is included.</li>
+                  <li>A clear owner and next action are assigned.</li>
+                  <li>A follow-up date exists when a reply is still pending.</li>
+                </ul>
+
+                <h4>Escalation</h4>
+                <p>
+                  Escalate messages involving payment disputes, legal concerns, sensitive personal information,
+                  unusual account access, or decisions outside the VA’s authority.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-rule">
+      <div class="shell">
+        <div class="section-head">
+          <div class="eyebrow">Tool familiarity</div>
+          <div>
+            <h2>Tools I work comfortably around.</h2>
+            <p>
+              My workflow is tool-flexible. I use familiar admin platforms to keep communication,
+              scheduling, documentation, and task visibility in one dependable rhythm.
+            </p>
+          </div>
+        </div>
+
+        <div class="tools-strip" aria-label="Virtual assistant tools">
+          <span class="tool-chip"><strong>Email:</strong> Gmail / Outlook</span>
+          <span class="tool-chip"><strong>Tasks:</strong> Asana / Trello / ClickUp</span>
+          <span class="tool-chip"><strong>Docs:</strong> Google Workspace / Microsoft 365</span>
+          <span class="tool-chip"><strong>Meetings:</strong> Zoom / Google Meet</span>
+          <span class="tool-chip"><strong>Scheduling:</strong> Google Calendar / Calendly</span>
+          <span class="tool-chip"><strong>Visuals:</strong> Canva</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-rule" id="approach">
+      <div class="shell customize">
+        <div>
+          <div class="eyebrow">Working approach</div>
+          <h2>Useful support should feel lighter, not louder.</h2>
+          <p>
+            I keep communication concise, surface blockers early, document recurring work, and leave a clear
+            trail of what is done, what is waiting, and what needs a decision next.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="mailto:hello@marareyesva.example">Start a conversation</a>
+            <a class="button secondary" href="#top">Back to top ↑</a>
+          </div>
+        </div>
+
+        <aside class="customize-card">
+          <h3>What working together looks like</h3>
+          <ul>
+            <li>Clear priorities before busywork.</li>
+            <li>Short, useful updates instead of constant pings.</li>
+            <li>Documented recurring tasks and repeatable routines.</li>
+            <li>Questions surfaced before assumptions become mistakes.</li>
+            <li>A tidy handoff at the end of each work cycle.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div><strong>Mara Reyes</strong> · Virtual Assistant</div>
+      <div>Fictional concept portfolio · Sample data only · Front-end demonstration</div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="shell noscript">JavaScript is disabled. The portfolio content remains readable, but the sample tabs and filters will not be interactive.</div>
+  </noscript>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab) {
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          const active = panel.id === tab.getAttribute('aria-controls');
+          panel.classList.toggle('active', active);
+          panel.hidden = !active;
+        });
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+
+          let nextIndex = index;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = tabs.length - 1;
+
+          tabs[nextIndex].focus();
+          activateTab(tabs[nextIndex]);
+        });
+      });
+
+      const mailItems = Array.from(document.querySelectorAll('.mail-item'));
+      const mailSubject = document.getElementById('mail-subject');
+      const mailSender = document.getElementById('mail-sender');
+      const mailBody = document.getElementById('mail-body');
+      const mailStatus = document.getElementById('mail-status');
+      const mailPriority = document.getElementById('mail-priority');
+      const mailNote = document.getElementById('mail-note');
+
+      mailItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          mailItems.forEach((mail) => mail.setAttribute('aria-pressed', String(mail === item)));
+          mailSubject.textContent = item.dataset.subject;
+          mailSender.textContent = item.dataset.sender;
+          mailBody.textContent = item.dataset.body;
+          mailStatus.textContent = item.dataset.status;
+          mailPriority.textContent = item.dataset.priority;
+          mailNote.textContent = item.dataset.note;
+
+          mailStatus.className = 'pill' + (item.dataset.status === 'Waiting' ? ' waiting' : '');
+          mailPriority.className = 'pill' + (item.dataset.priority === 'Urgent' ? ' urgent' : '');
+        });
+      });
+
+      const filterButtons = Array.from(document.querySelectorAll('.filter-button'));
+      const taskCards = Array.from(document.querySelectorAll('.task-card'));
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+
+          taskCards.forEach((card) => {
+            const show = filter === 'all' || card.dataset.priority === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
